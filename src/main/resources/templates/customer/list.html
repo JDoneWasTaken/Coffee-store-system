@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customers</title>
+</head>
+<body>
+<nav>
+    <a th:href="@{/}">Home</a> |
+    <a th:href="@{/customers}">Customers</a> |
+    <a th:href="@{/orders}">Orders</a>
+</nav>
+
+<main>
+    <h1>Customers</h1>
+
+    <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form th:action="@{/customers}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by name">
+        <button type="submit">Search</button>
+        <a th:href="@{/customers}">Clear</a>
+    </form>
+
+    <p><a th:href="@{/customers/new}">+ Add Customer</a></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(customers)}">
+            <td colspan="6">No customers found.</td>
+        </tr>
+        <tr th:each="c : ${customers}">
+            <td th:text="${c.customerId}">1</td>
+            <td th:text="${c.name}">Name</td>
+            <td th:text="${c.email}">email@example.com</td>
+            <td th:text="${c.phone}">012-3456789</td>
+            <td th:text="${c.address}">Address</td>
+            <td>
+                <a th:href="@{/customers/{id}/edit(id=${c.customerId})}">Edit</a>
+                <form th:action="@{/customers/{id}/delete(id=${c.customerId})}" method="post" style="display:inline"
+                      onsubmit="return confirm('Delete this customer? This cannot be undone.');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
