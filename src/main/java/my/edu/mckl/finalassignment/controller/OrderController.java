@@ -1,8 +1,8 @@
 package my.edu.mckl.finalassignment.controller;
 
 import jakarta.validation.Valid;
-import my.edu.mckl.finalassignment.dto.OrderForm;
-import my.edu.mckl.finalassignment.dto.OrderItemForm;
+import my.edu.mckl.finalassignment.dataTransfer.OrderForm;
+import my.edu.mckl.finalassignment.dataTransfer.OrderItemForm;
 import my.edu.mckl.finalassignment.exception.InvalidOperationException;
 import my.edu.mckl.finalassignment.exception.OutOfStockException;
 import my.edu.mckl.finalassignment.model.Order;

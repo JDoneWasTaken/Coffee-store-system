@@ -1,6 +1,6 @@
 package my.edu.mckl.finalassignment.service;
 
-import my.edu.mckl.finalassignment.dto.OrderForm;
+import my.edu.mckl.finalassignment.dataTransfer.OrderForm;
 import my.edu.mckl.finalassignment.model.Order;
 import my.edu.mckl.finalassignment.model.OrderStatus;
 
