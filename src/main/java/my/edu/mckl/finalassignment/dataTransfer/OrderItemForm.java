@@ -1,4 +1,4 @@
-package my.edu.mckl.finalassignment.dto;
+package my.edu.mckl.finalassignment.dataTransfer;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
