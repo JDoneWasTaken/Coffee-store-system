@@ -23,7 +23,7 @@ public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "customer_id")
+    @Column(name = "id")
     private Long customerId;
 
     @NotBlank(message = "Customer name is required")

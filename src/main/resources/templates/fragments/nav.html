@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--
+  Shared navigation bar. Every page includes it with:
+      <nav th:replace="~{fragments/nav :: nav('products')}"></nav>
+  The text in brackets says which link to highlight as the current page.
+-->
+<nav th:fragment="nav(active)" class="navbar">
+    <a class="brand" th:href="@{/homepage}">Coffee Bean Store</a>
+    <a th:href="@{/homepage}" th:classappend="${active == 'home'} ? 'active'">Home</a>
+    <a th:href="@{/products}" th:classappend="${active == 'products'} ? 'active'">Products</a>
+    <a th:href="@{/categories}" th:classappend="${active == 'categories'} ? 'active'">Categories</a>
+    <a th:href="@{/bag-sizes}" th:classappend="${active == 'bagsizes'} ? 'active'">Bag Sizes</a>
+    <a th:href="@{/grind-options}" th:classappend="${active == 'grinds'} ? 'active'">Grind Options</a>
+    <a th:href="@{/customers}" th:classappend="${active == 'customers'} ? 'active'">Customers</a>
+    <a th:href="@{/orders}" th:classappend="${active == 'orders'} ? 'active'">Orders</a>
+</nav>
+
+</body>
+</html>

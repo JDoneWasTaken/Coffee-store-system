@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Bag Sizes</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('bagsizes')}"></nav>
+
+<main>
+    <h1>Bag Sizes</h1>
+
+    <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <p><a class="button" th:href="@{/bag-sizes/new}">+ Add Bag Size</a></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Size</th>
+            <th>Weight (g)</th>
+            <th>Price Multiplier</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(bagSizes)}">
+            <td colspan="5">No bag sizes found.</td>
+        </tr>
+        <tr th:each="b : ${bagSizes}">
+            <td th:text="${b.bagSizeId}">1</td>
+            <td th:text="${b.displayLabel}">250g</td>
+            <td th:text="${b.weightGrams}">250</td>
+            <td th:text="${b.priceMultiplier}">1.00</td>
+            <td>
+                <a th:href="@{/bag-sizes/{id}/edit(id=${b.bagSizeId})}">Edit</a>
+                <form th:action="@{/bag-sizes/{id}/delete(id=${b.bagSizeId})}" method="post"
+                      onsubmit="return confirm('Delete this bag size? This cannot be undone.');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

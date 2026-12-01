@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title th:text="${bagSize.bagSizeId == null} ? 'Add Bag Size' : 'Edit Bag Size'">Bag Size</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('bagsizes')}"></nav>
+
+<main>
+    <h1 th:text="${bagSize.bagSizeId == null} ? 'Add Bag Size' : 'Edit Bag Size'">Bag Size</h1>
+
+    <form th:object="${bagSize}" method="post"
+          th:action="${bagSize.bagSizeId == null} ? @{/bag-sizes} : @{/bag-sizes/{id}(id=${bagSize.bagSizeId})}">
+
+        <div>
+            <label for="weightGrams">Weight (grams)</label>
+            <input type="number" id="weightGrams" th:field="*{weightGrams}" min="1" required>
+            <span class="field-error" th:if="${#fields.hasErrors('weightGrams')}" th:errors="*{weightGrams}"></span>
+        </div>
+
+        <div>
+            <label for="priceMultiplier">Price multiplier (1.00 = same as the base price)</label>
+            <input type="number" id="priceMultiplier" th:field="*{priceMultiplier}" step="0.01" min="0.01" required>
+            <span class="field-error" th:if="${#fields.hasErrors('priceMultiplier')}" th:errors="*{priceMultiplier}"></span>
+        </div>
+
+        <button type="submit">Save</button>
+        <a th:href="@{/bag-sizes}">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

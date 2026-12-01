@@ -12,4 +12,7 @@ public interface GrindOptionRepository extends JpaRepository<GrindOption, Long> 
     Optional<GrindOption> findByNameIgnoreCase(String name);
 
     boolean existsByNameIgnoreCase(String name);
+
+    /** Used when editing: is this name taken by a different grind option? */
+    boolean existsByNameIgnoreCaseAndGrindIdNot(String name, Long grindId);
 }

@@ -21,7 +21,7 @@ public class BagSize {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "bag_size_id")
+    @Column(name = "id")
     private Long bagSizeId;
 
     @NotNull(message = "Weight in grams is required")

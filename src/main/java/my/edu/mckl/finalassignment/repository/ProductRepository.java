@@ -9,6 +9,8 @@ import java.util.List;
 @Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
+    boolean existsByCategoryCategoryId(Long categoryId);
+
     List<Product> findByCategoryCategoryId(Long categoryId);
 
     List<Product> findByNameContainingIgnoreCase(String name);

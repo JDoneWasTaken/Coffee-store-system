@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Grind Options</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('grinds')}"></nav>
+
+<main>
+    <h1>Grind Options</h1>
+
+    <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <p><a class="button" th:href="@{/grind-options/new}">+ Add Grind Option</a></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(grindOptions)}">
+            <td colspan="3">No grind options found.</td>
+        </tr>
+        <tr th:each="g : ${grindOptions}">
+            <td th:text="${g.grindId}">1</td>
+            <td th:text="${g.name}">Whole Bean</td>
+            <td>
+                <a th:href="@{/grind-options/{id}/edit(id=${g.grindId})}">Edit</a>
+                <form th:action="@{/grind-options/{id}/delete(id=${g.grindId})}" method="post"
+                      onsubmit="return confirm('Delete this grind option? This cannot be undone.');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

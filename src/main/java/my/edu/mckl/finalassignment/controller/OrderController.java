@@ -7,12 +7,11 @@ import my.edu.mckl.finalassignment.exception.InvalidOperationException;
 import my.edu.mckl.finalassignment.exception.OutOfStockException;
 import my.edu.mckl.finalassignment.model.Order;
 import my.edu.mckl.finalassignment.model.OrderStatus;
-import my.edu.mckl.finalassignment.repository.BagSizeRepository;
-import my.edu.mckl.finalassignment.repository.GrindOptionRepository;
-import my.edu.mckl.finalassignment.repository.ProductRepository;
+import my.edu.mckl.finalassignment.service.BagSizeService;
 import my.edu.mckl.finalassignment.service.CustomerService;
+import my.edu.mckl.finalassignment.service.GrindOptionService;
 import my.edu.mckl.finalassignment.service.OrderService;
-import org.springframework.data.domain.Sort;
+import my.edu.mckl.finalassignment.service.ProductService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -32,21 +31,22 @@ public class OrderController {
 
     private final OrderService orderService;
     private final CustomerService customerService;
-    // Read-only lookups for the form dropdowns. Swap these for Person A's services once they exist.
-    private final ProductRepository productRepository;
-    private final BagSizeRepository bagSizeRepository;
-    private final GrindOptionRepository grindOptionRepository;
+    // The dropdown data now comes from the services (not the repositories),
+    // so the controller never touches the database layer directly.
+    private final ProductService productService;
+    private final BagSizeService bagSizeService;
+    private final GrindOptionService grindOptionService;
 
     public OrderController(OrderService orderService,
                            CustomerService customerService,
-                           ProductRepository productRepository,
-                           BagSizeRepository bagSizeRepository,
-                           GrindOptionRepository grindOptionRepository) {
+                           ProductService productService,
+                           BagSizeService bagSizeService,
+                           GrindOptionService grindOptionService) {
         this.orderService = orderService;
         this.customerService = customerService;
-        this.productRepository = productRepository;
-        this.bagSizeRepository = bagSizeRepository;
-        this.grindOptionRepository = grindOptionRepository;
+        this.productService = productService;
+        this.bagSizeService = bagSizeService;
+        this.grindOptionService = grindOptionService;
     }
 
     @GetMapping
@@ -115,8 +115,8 @@ public class OrderController {
 
     private void addFormOptions(Model model) {
         model.addAttribute("customers", customerService.findAll());
-        model.addAttribute("products", productRepository.findAll(Sort.by("name")));
-        model.addAttribute("bagSizes", bagSizeRepository.findAllByOrderByWeightGramsAsc());
-        model.addAttribute("grindOptions", grindOptionRepository.findAll(Sort.by("name")));
+        model.addAttribute("products", productService.findAll());
+        model.addAttribute("bagSizes", bagSizeService.findAll());
+        model.addAttribute("grindOptions", grindOptionService.findAll());
     }
 }

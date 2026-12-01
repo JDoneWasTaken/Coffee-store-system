@@ -18,7 +18,7 @@ public class GrindOption {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "grind_id")
+    @Column(name = "id")
     private Long grindId;
 
     @NotBlank(message = "Grind option name is required")

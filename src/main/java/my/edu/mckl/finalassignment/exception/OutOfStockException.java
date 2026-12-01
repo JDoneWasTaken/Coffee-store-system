@@ -3,7 +3,7 @@ package my.edu.mckl.finalassignment.exception;
 /**
  * Thrown when an order asks for more bags of a product than are currently in stock.
  */
-public class OutOfStockException extends RuntimeException {
+public class OutOfStockException extends StoreException {
 
     private final String productName;
     private final int available;

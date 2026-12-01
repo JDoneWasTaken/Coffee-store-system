@@ -1,0 +1,157 @@
+/* Coffee Bean Store - shared styles for every page (desktop layout). */
+
+:root {
+    --brown-dark: #3e2723;
+    --brown: #6d4c41;
+    --cream: #faf6f1;
+    --line: #e0d6cc;
+    --ok-bg: #e6f4ea;
+    --ok-text: #1e6b34;
+    --bad-bg: #fdecea;
+    --bad-text: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #2b2b2b;
+    background: var(--cream);
+    line-height: 1.5;
+}
+
+/* ---------- navigation ---------- */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 24px;
+    background: var(--brown-dark);
+}
+.navbar a {
+    color: #f3e9e1;
+    text-decoration: none;
+    padding: 14px 12px;
+}
+.navbar a:hover { background: var(--brown); }
+.navbar a.active { background: var(--brown); font-weight: 600; }
+.navbar .brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-right: 16px;
+    padding-left: 0;
+}
+.navbar .brand:hover { background: transparent; }
+
+/* ---------- page body ---------- */
+main {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 24px;
+}
+h1 { margin: 0 0 16px; color: var(--brown-dark); }
+h2 { margin: 28px 0 10px; color: var(--brown-dark); }
+a { color: var(--brown); }
+
+/* ---------- messages ---------- */
+.alert-success, .alert-error {
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin: 0 0 16px;
+}
+.alert-success { background: var(--ok-bg); color: var(--ok-text); }
+.alert-error { background: var(--bad-bg); color: var(--bad-text); }
+.field-error { color: var(--bad-text); font-size: 0.9rem; }
+
+/* ---------- tables ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+}
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+thead th { background: #efe5db; color: var(--brown-dark); }
+tbody tr:hover { background: #fcf9f5; }
+tfoot th { background: #efe5db; }
+td form { display: inline; }
+
+/* ---------- forms ---------- */
+form div { margin-bottom: 14px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input[type="text"], input[type="email"], input[type="number"], select, textarea {
+    width: 100%;
+    max-width: 460px;
+    padding: 8px 10px;
+    border: 1px solid #c9bcb0;
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+}
+table input[type="number"], table select { max-width: none; }
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--brown);
+    border-color: var(--brown);
+}
+
+/* ---------- buttons ---------- */
+button, .button {
+    display: inline-block;
+    padding: 7px 14px;
+    border: none;
+    border-radius: 6px;
+    background: var(--brown);
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+button:hover, .button:hover { background: var(--brown-dark); }
+form[action$="/delete"] button { background: #b3261e; }
+form[action$="/delete"] button:hover { background: #8c1d18; }
+
+/* inline search / filter bars */
+form[method="get"] { margin-bottom: 16px; }
+form[method="get"] div { display: inline-block; margin: 0 8px 0 0; }
+form[method="get"] input[type="text"], form[method="get"] select {
+    width: auto;
+    display: inline-block;
+}
+
+/* ---------- detail pages ---------- */
+dl {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 6px 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 0 0 8px;
+}
+dt { font-weight: 600; color: var(--brown-dark); }
+dd { margin: 0; }
+
+/* ---------- home page cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+}
+.card {
+    display: block;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: inherit;
+    text-decoration: none;
+}
+.card:hover { border-color: var(--brown); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+.card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+.card p { margin: 0; color: #5d4e45; }
+.lead { color: #5d4e45; margin: 0 0 8px; }

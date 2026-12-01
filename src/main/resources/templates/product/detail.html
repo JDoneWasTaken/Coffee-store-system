@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title th:text="${product.name}">Product</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('products')}"></nav>
+
+<main>
+    <h1 th:text="${product.name}">Product name</h1>
+
+    <dl>
+        <dt>Category</dt>
+        <dd th:text="${product.category.name}">Category</dd>
+        <dt>Base price</dt>
+        <dd th:text="'RM ' + ${#numbers.formatDecimal(product.basePrice, 1, 'COMMA', 2, 'POINT')}">RM 0.00</dd>
+        <dt>Stock</dt>
+        <dd th:text="${product.stock} + ' bags'">0 bags</dd>
+        <dt>Description</dt>
+        <dd th:text="${#strings.isEmpty(product.description)} ? '-' : ${product.description}">Description</dd>
+    </dl>
+
+    <h2>Price by bag size</h2>
+    <!-- Price = base price x the bag size's multiplier (the same rule used when an order is placed). -->
+    <table>
+        <thead>
+        <tr>
+            <th>Bag size</th>
+            <th>Multiplier</th>
+            <th>Price (RM)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(bagSizes)}">
+            <td colspan="3">No bag sizes have been set up yet.</td>
+        </tr>
+        <tr th:each="b : ${bagSizes}">
+            <td th:text="${b.displayLabel}">250g</td>
+            <td th:text="${b.priceMultiplier}">1.00</td>
+            <td th:text="${#numbers.formatDecimal(product.basePrice.multiply(b.priceMultiplier), 1, 'COMMA', 2, 'POINT')}">0.00</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p>
+        <a class="button" th:href="@{/products/{id}/edit(id=${product.productId})}">Edit</a>
+        <a th:href="@{/products}">Back to products</a>
+    </p>
+</main>
+</body>
+</html>

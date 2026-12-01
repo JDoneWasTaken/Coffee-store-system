@@ -2,14 +2,11 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
     <title>New Order</title>
 </head>
 <body>
-<nav>
-    <a th:href="@{/}">Home</a> |
-    <a th:href="@{/customers}">Customers</a> |
-    <a th:href="@{/orders}">Orders</a>
-</nav>
+<nav th:replace="~{fragments/nav :: nav('orders')}"></nav>
 
 <main>
     <h1>New Order</h1>
