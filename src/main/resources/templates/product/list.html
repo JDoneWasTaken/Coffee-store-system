@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Products</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('products')}"></nav>
+
+<main>
+    <h1>Products</h1>
+
+    <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form th:action="@{/products}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by name">
+        <select name="categoryId" onchange="this.form.submit()">
+            <option value="">All categories</option>
+            <option th:each="c : ${categories}" th:value="${c.categoryId}" th:text="${c.name}"
+                    th:selected="${c.categoryId == selectedCategoryId}"></option>
+        </select>
+        <button type="submit">Search</button>
+        <a th:href="@{/products}">Clear</a>
+    </form>
+
+    <p><a class="button" th:href="@{/products/new}">+ Add Product</a></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Base Price (RM)</th>
+            <th>Stock</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(products)}">
+            <td colspan="6">No products found.</td>
+        </tr>
+        <tr th:each="p : ${products}">
+            <td th:text="${p.productId}">1</td>
+            <td th:text="${p.name}">Name</td>
+            <td th:text="${p.category.name}">Category</td>
+            <td th:text="${#numbers.formatDecimal(p.basePrice, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+            <td th:text="${p.stock}">0</td>
+            <td>
+                <a th:href="@{/products/{id}(id=${p.productId})}">View</a>
+                <a th:href="@{/products/{id}/edit(id=${p.productId})}">Edit</a>
+                <form th:action="@{/products/{id}/delete(id=${p.productId})}" method="post"
+                      onsubmit="return confirm('Delete this product? This cannot be undone.');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

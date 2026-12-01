@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Categories</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('categories')}"></nav>
+
+<main>
+    <h1>Categories</h1>
+
+    <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form th:action="@{/categories}" method="get">
+        <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by name">
+        <button type="submit">Search</button>
+        <a th:href="@{/categories}">Clear</a>
+    </form>
+
+    <p><a class="button" th:href="@{/categories/new}">+ Add Category</a></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Products</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(categories)}">
+            <td colspan="5">No categories found.</td>
+        </tr>
+        <tr th:each="c : ${categories}">
+            <td th:text="${c.categoryId}">1</td>
+            <td th:text="${c.name}">Name</td>
+            <td th:text="${c.description}">Description</td>
+            <td th:text="${#lists.size(c.products)}">0</td>
+            <td>
+                <a th:href="@{/categories/{id}/edit(id=${c.categoryId})}">Edit</a>
+                <form th:action="@{/categories/{id}/delete(id=${c.categoryId})}" method="post"
+                      onsubmit="return confirm('Delete this category? This cannot be undone.');">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

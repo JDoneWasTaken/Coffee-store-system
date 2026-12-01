@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title th:text="${customer.customerId == null} ? 'Add Customer' : 'Edit Customer'">Customer</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('customers')}"></nav>
+
+<main>
+    <h1 th:text="${customer.customerId == null} ? 'Add Customer' : 'Edit Customer'">Customer</h1>
+
+    <form th:object="${customer}" method="post"
+          th:action="${customer.customerId == null} ? @{/customers} : @{/customers/{id}(id=${customer.customerId})}">
+
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" th:field="*{name}" maxlength="100" required>
+            <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" th:field="*{email}" maxlength="150" required>
+            <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </div>
+
+        <div>
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" th:field="*{phone}" maxlength="20" required>
+            <span class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+        </div>
+
+        <div>
+            <label for="address">Address</label>
+            <textarea id="address" th:field="*{address}" maxlength="255" rows="3" required></textarea>
+            <span class="field-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+        </div>
+
+        <button type="submit">Save</button>
+        <a th:href="@{/customers}">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

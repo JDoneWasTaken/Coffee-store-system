@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Orders</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('orders')}"></nav>
+
+<main>
+    <h1>Orders</h1>
+
+    <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form th:action="@{/orders}" method="get">
+        <label for="status">Filter by status</label>
+        <select id="status" name="status" onchange="this.form.submit()">
+            <option value="">All</option>
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                    th:selected="${s == selectedStatus}"></option>
+        </select>
+    </form>
+
+    <p><a th:href="@{/orders/new}">+ New Order</a></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Items</th>
+            <th>Total (RM)</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(orders)}">
+            <td colspan="7">No orders found.</td>
+        </tr>
+        <tr th:each="o : ${orders}">
+            <td th:text="${o.ordersId}">1</td>
+            <td th:text="${o.customer.name}">Customer</td>
+            <td th:text="${#temporals.format(o.orderDate, 'dd MMM yyyy HH:mm')}">28 Nov 2026 10:00</td>
+            <td th:text="${#lists.size(o.orderItems)}">2</td>
+            <td th:text="${#numbers.formatDecimal(o.totalAmount, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+            <td th:text="${o.status}">PENDING</td>
+            <td><a th:href="@{/orders/{id}(id=${o.ordersId})}">View</a></td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

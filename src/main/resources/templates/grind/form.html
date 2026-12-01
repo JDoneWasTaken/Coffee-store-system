@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title th:text="${grindOption.grindId == null} ? 'Add Grind Option' : 'Edit Grind Option'">Grind Option</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('grinds')}"></nav>
+
+<main>
+    <h1 th:text="${grindOption.grindId == null} ? 'Add Grind Option' : 'Edit Grind Option'">Grind Option</h1>
+
+    <form th:object="${grindOption}" method="post"
+          th:action="${grindOption.grindId == null} ? @{/grind-options} : @{/grind-options/{id}(id=${grindOption.grindId})}">
+
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" th:field="*{name}" maxlength="100" required>
+            <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+
+        <button type="submit">Save</button>
+        <a th:href="@{/grind-options}">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

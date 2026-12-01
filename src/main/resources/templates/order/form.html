@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>New Order</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('orders')}"></nav>
+
+<main>
+    <h1>New Order</h1>
+
+    <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form th:action="@{/orders}" th:object="${orderForm}" method="post">
+
+        <div>
+            <label for="customerId">Customer</label>
+            <select id="customerId" th:field="*{customerId}" required>
+                <option value="">-- Select customer --</option>
+                <option th:each="c : ${customers}" th:value="${c.customerId}"
+                        th:text="${c.name + ' (' + c.email + ')'}"></option>
+            </select>
+            <span class="field-error" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}"></span>
+        </div>
+
+        <h2>Items</h2>
+        <p class="field-error" th:if="${#fields.hasErrors('items')}" th:errors="*{items}"></p>
+
+        <table id="itemsTable">
+            <thead>
+            <tr>
+                <th>Product</th>
+                <th>Bag Size</th>
+                <th>Grind</th>
+                <th>Quantity</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr class="item-row" th:each="item, stat : *{items}">
+                <td>
+                    <select th:field="*{items[__${stat.index}__].productId}" required>
+                        <option value="">-- Select product --</option>
+                        <option th:each="p : ${products}" th:value="${p.productId}"
+                                th:text="${p.name + ' - RM ' + #numbers.formatDecimal(p.basePrice, 1, 2) + ' (' + p.stock + ' in stock)'}"></option>
+                    </select>
+                    <div class="field-error" th:if="${#fields.hasErrors('items[__${stat.index}__].productId')}"
+                         th:errors="*{items[__${stat.index}__].productId}"></div>
+                </td>
+                <td>
+                    <select th:field="*{items[__${stat.index}__].bagSizeId}" required>
+                        <option value="">-- Select size --</option>
+                        <option th:each="b : ${bagSizes}" th:value="${b.bagSizeId}"
+                                th:text="${b.displayLabel + ' (x' + b.priceMultiplier + ')'}"></option>
+                    </select>
+                    <div class="field-error" th:if="${#fields.hasErrors('items[__${stat.index}__].bagSizeId')}"
+                         th:errors="*{items[__${stat.index}__].bagSizeId}"></div>
+                </td>
+                <td>
+                    <select th:field="*{items[__${stat.index}__].grindId}" required>
+                        <option value="">-- Select grind --</option>
+                        <option th:each="g : ${grindOptions}" th:value="${g.grindId}" th:text="${g.name}"></option>
+                    </select>
+                    <div class="field-error" th:if="${#fields.hasErrors('items[__${stat.index}__].grindId')}"
+                         th:errors="*{items[__${stat.index}__].grindId}"></div>
+                </td>
+                <td>
+                    <input type="number" min="1" max="99" th:field="*{items[__${stat.index}__].quantity}" required>
+                    <div class="field-error" th:if="${#fields.hasErrors('items[__${stat.index}__].quantity')}"
+                         th:errors="*{items[__${stat.index}__].quantity}"></div>
+                </td>
+                <td><button type="button" class="remove-item">Remove</button></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p><button type="button" id="addItem">+ Add another item</button></p>
+
+        <button type="submit">Place Order</button>
+        <a th:href="@{/orders}">Cancel</a>
+    </form>
+</main>
+
+<script>
+    // Lets the user add or remove item lines. Field names must stay as items[0], items[1], ...
+    // so Spring can bind them to OrderForm.items, which is why reindex() runs after every change.
+    (function () {
+        const tbody = document.querySelector('#itemsTable tbody');
+
+        function reindex() {
+            tbody.querySelectorAll('tr.item-row').forEach(function (row, index) {
+                row.querySelectorAll('select, input').forEach(function (field) {
+                    field.name = field.name.replace(/items\[\d+\]/, 'items[' + index + ']');
+                    if (field.id) {
+                        field.id = field.id.replace(/items\d+/, 'items' + index);
+                    }
+                });
+            });
+        }
+
+        document.getElementById('addItem').addEventListener('click', function () {
+            const rows = tbody.querySelectorAll('tr.item-row');
+            const newRow = rows[rows.length - 1].cloneNode(true);
+            newRow.querySelectorAll('select').forEach(function (s) { s.selectedIndex = 0; });
+            newRow.querySelectorAll('input').forEach(function (i) { i.value = 1; });
+            newRow.querySelectorAll('.field-error').forEach(function (e) { e.remove(); });
+            tbody.appendChild(newRow);
+            reindex();
+        });
+
+        tbody.addEventListener('click', function (event) {
+            if (!event.target.classList.contains('remove-item')) {
+                return;
+            }
+            if (tbody.querySelectorAll('tr.item-row').length === 1) {
+                alert('An order needs at least one item.');
+                return;
+            }
+            event.target.closest('tr').remove();
+            reindex();
+        });
+    })();
+</script>
+</body>
+</html>

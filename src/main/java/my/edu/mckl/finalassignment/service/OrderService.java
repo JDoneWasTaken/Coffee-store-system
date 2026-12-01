@@ -1,0 +1,32 @@
+package my.edu.mckl.finalassignment.service;
+
+import my.edu.mckl.finalassignment.dto.OrderForm;
+import my.edu.mckl.finalassignment.model.Order;
+import my.edu.mckl.finalassignment.model.OrderStatus;
+
+import java.util.List;
+
+/**
+ * Business operations for placing and managing customer orders.
+ */
+public interface OrderService {
+
+    List<Order> findAll();
+
+    List<Order> findByStatus(OrderStatus status);
+
+    Order findById(Long id);
+
+    /**
+     * Creates an order, prices each item and deducts stock.
+     * Nothing is saved if any product does not have enough stock.
+     */
+    Order createOrder(OrderForm form);
+
+    /**
+     * Changes an order's status. Cancelling an order puts its stock back.
+     */
+    Order updateStatus(Long id, OrderStatus newStatus);
+
+    void deleteOrder(Long id);
+}

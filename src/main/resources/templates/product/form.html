@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title th:text="${product.productId == null} ? 'Add Product' : 'Edit Product'">Product</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('products')}"></nav>
+
+<main>
+    <h1 th:text="${product.productId == null} ? 'Add Product' : 'Edit Product'">Product</h1>
+
+    <form th:object="${product}" method="post"
+          th:action="${product.productId == null} ? @{/products} : @{/products/{id}(id=${product.productId})}">
+
+        <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" th:field="*{name}" maxlength="150" required>
+            <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+
+        <div>
+            <!--
+              The dropdown is bound to category.categoryId, so Spring puts the chosen id
+              into product.getCategory().getCategoryId() when the form is submitted.
+            -->
+            <label for="category">Category</label>
+            <select id="category" th:field="*{category.categoryId}" required>
+                <option value="">-- Select category --</option>
+                <option th:each="c : ${categories}" th:value="${c.categoryId}" th:text="${c.name}"></option>
+            </select>
+            <span class="field-error" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></span>
+        </div>
+
+        <div>
+            <label for="basePrice">Base price (RM, for the smallest bag)</label>
+            <input type="number" id="basePrice" th:field="*{basePrice}" step="0.01" min="0.01" required>
+            <span class="field-error" th:if="${#fields.hasErrors('basePrice')}" th:errors="*{basePrice}"></span>
+        </div>
+
+        <div>
+            <label for="stock">Stock (bags)</label>
+            <input type="number" id="stock" th:field="*{stock}" min="0" required>
+            <span class="field-error" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}"></span>
+        </div>
+
+        <div>
+            <label for="description">Description</label>
+            <textarea id="description" th:field="*{description}" maxlength="1000" rows="4"></textarea>
+            <span class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+        </div>
+
+        <button type="submit">Save</button>
+        <a th:href="@{/products}">Cancel</a>
+    </form>
+</main>
+</body>
+</html>

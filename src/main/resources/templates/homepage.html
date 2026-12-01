@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Home</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('home')}"></nav>
+
+<main>
+    <h1>Coffee Bean Store Management</h1>
+    <p class="lead">Manage the catalogue, customers and orders from one place.</p>
+
+    <div class="cards">
+        <a class="card" th:href="@{/products}">
+            <h2>Products</h2>
+            <p>Coffee beans, prices and stock levels.</p>
+        </a>
+        <a class="card" th:href="@{/categories}">
+            <h2>Categories</h2>
+            <p>Group products, e.g. Single Origin or Decaf.</p>
+        </a>
+        <a class="card" th:href="@{/bag-sizes}">
+            <h2>Bag Sizes</h2>
+            <p>Available bag weights and their price multipliers.</p>
+        </a>
+        <a class="card" th:href="@{/grind-options}">
+            <h2>Grind Options</h2>
+            <p>Whole bean, espresso, filter and more.</p>
+        </a>
+        <a class="card" th:href="@{/customers}">
+            <h2>Customers</h2>
+            <p>Customer contact details.</p>
+        </a>
+        <a class="card" th:href="@{/orders}">
+            <h2>Orders</h2>
+            <p>Place orders and track their status.</p>
+        </a>
+    </div>
+</main>
+</body>
+</html>

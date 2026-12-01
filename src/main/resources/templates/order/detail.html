@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title th:text="'Order #' + ${order.ordersId}">Order</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('orders')}"></nav>
+
+<main>
+    <h1 th:text="'Order #' + ${order.ordersId}">Order #1</h1>
+
+    <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <dl>
+        <dt>Customer</dt>
+        <dd th:text="${order.customer.name + ' (' + order.customer.email + ')'}">Customer</dd>
+        <dt>Shipping address</dt>
+        <dd th:text="${order.customer.address}">Address</dd>
+        <dt>Order date</dt>
+        <dd th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy HH:mm')}">28 Nov 2026 10:00</dd>
+        <dt>Status</dt>
+        <dd th:text="${order.status}">PENDING</dd>
+    </dl>
+
+    <h2>Items</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Product</th>
+            <th>Bag Size</th>
+            <th>Grind</th>
+            <th>Quantity</th>
+            <th>Unit Price (RM)</th>
+            <th>Subtotal (RM)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${order.orderItems}">
+            <td th:text="${item.product.name}">Product</td>
+            <td th:text="${item.bagSize.displayLabel}">250g</td>
+            <td th:text="${item.grindOption.name}">Whole Bean</td>
+            <td th:text="${item.quantity}">1</td>
+            <td th:text="${#numbers.formatDecimal(item.unitPrice, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+            <td th:text="${#numbers.formatDecimal(item.subtotal, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr>
+            <th colspan="5">Total</th>
+            <th th:text="${#numbers.formatDecimal(order.totalAmount, 1, 'COMMA', 2, 'POINT')}">0.00</th>
+        </tr>
+        </tfoot>
+    </table>
+
+    <!-- Delivered and cancelled orders are final, so the status form is hidden for them. -->
+    <form th:if="${order.status.name() != 'DELIVERED' and order.status.name() != 'CANCELLED'}"
+          th:action="@{/orders/{id}/status(id=${order.ordersId})}" method="post">
+        <label for="status">Update status</label>
+        <select id="status" name="status">
+            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                    th:selected="${s == order.status}"></option>
+        </select>
+        <button type="submit">Update</button>
+    </form>
+
+    <form th:action="@{/orders/{id}/delete(id=${order.ordersId})}" method="post"
+          onsubmit="return confirm('Delete this order? Stock will be returned if it has not shipped yet.');">
+        <button type="submit">Delete Order</button>
+    </form>
+
+    <p><a th:href="@{/orders}">Back to orders</a></p>
+</main>
+</body>
+</html>
