@@ -34,7 +34,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     @Transactional(readOnly = true)
     public List<Product> findAll() {
-        return productRepository.findAll(Sort.by("name"));
+        return productRepository.findAll(Sort.by("productId"));
     }
 
     @Override
@@ -43,7 +43,7 @@ public class ProductServiceImpl implements ProductService {
         if (categoryId == null) {
             return findAll();
         }
-        return productRepository.findByCategoryCategoryId(categoryId);
+        return productRepository.findByCategoryCategoryId(categoryId, Sort.by("productId"));
     }
 
     @Override
@@ -52,7 +52,7 @@ public class ProductServiceImpl implements ProductService {
         if (keyword == null || keyword.isBlank()) {
             return findAll();
         }
-        return productRepository.findByNameContainingIgnoreCase(keyword.trim());
+        return productRepository.findByNameContainingIgnoreCase(keyword.trim(), Sort.by("productId"));
     }
 
     @Override
@@ -110,4 +110,4 @@ public class ProductServiceImpl implements ProductService {
     private String normalizeName(String name) {
         return name == null ? null : name.trim();
     }
-}
+}

@@ -7,13 +7,16 @@ import my.edu.mckl.finalassignment.model.OrderStatus;
 import java.util.List;
 
 /**
- * Business operations for placing and managing customer orders.
+ * Business operations for placing and managing user orders.
  */
 public interface OrderService {
 
     List<Order> findAll();
 
     List<Order> findByStatus(OrderStatus status);
+
+    /** One user's own orders (optionally only one status), oldest id first. */
+    List<Order> findByUserAndStatus(Long userId, OrderStatus status);
 
     Order findById(Long id);
 

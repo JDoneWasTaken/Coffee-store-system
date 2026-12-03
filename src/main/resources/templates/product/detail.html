@@ -45,7 +45,7 @@
     </table>
 
     <p>
-        <a class="button" th:href="@{/products/{id}/edit(id=${product.productId})}">Edit</a>
+        <a class="button" th:if="${@currentUser.admin}" th:href="@{/products/{id}/edit(id=${product.productId})}">Edit</a>
         <a th:href="@{/products}">Back to products</a>
     </p>
 </main>

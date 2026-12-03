@@ -27,7 +27,7 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @Transactional(readOnly = true)
     public List<Category> findAll() {
-        return categoryRepository.findAll(Sort.by("name"));
+        return categoryRepository.findAll(Sort.by("categoryId"));
     }
 
     @Override
@@ -36,7 +36,7 @@ public class CategoryServiceImpl implements CategoryService {
         if (keyword == null || keyword.isBlank()) {
             return findAll();
         }
-        return categoryRepository.findByNameContainingIgnoreCase(keyword.trim());
+        return categoryRepository.findByNameContainingIgnoreCase(keyword.trim(), Sort.by("categoryId"));
     }
 
     @Override
@@ -85,4 +85,4 @@ public class CategoryServiceImpl implements CategoryService {
     private String normalizeName(String name) {
         return name == null ? null : name.trim();
     }
-}
+}

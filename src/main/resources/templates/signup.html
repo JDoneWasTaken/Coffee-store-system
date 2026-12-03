@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>Sign Up</title>
+</head>
+<body>
+<nav th:replace="~{fragments/nav :: nav('signup')}"></nav>
+
+<main>
+    <div class="auth-card">
+        <h1>Create an account</h1>
+
+        <form th:action="@{/signup}" th:object="${signupForm}" method="post">
+            <div>
+                <label for="name">Full name</label>
+                <input type="text" id="name" th:field="*{name}" maxlength="100" required>
+                <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </div>
+
+            <div>
+                <label for="email">Email (this is your login)</label>
+                <input type="email" id="email" th:field="*{email}" maxlength="150" required>
+                <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </div>
+
+            <div>
+                <label for="phone">Phone number</label>
+                <input type="text" id="phone" th:field="*{phone}" maxlength="20" placeholder="012-3456789" required>
+                <span class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+            </div>
+
+            <div>
+                <label for="address">Delivery address</label>
+                <input type="text" id="address" th:field="*{address}" maxlength="255" required>
+                <span class="field-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+            </div>
+
+            <div>
+                <label for="password">Password (8+ characters, with a letter and a number)</label>
+                <input type="password" id="password" th:field="*{password}" maxlength="72" required>
+                <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+            </div>
+
+            <div>
+                <label for="confirmPassword">Confirm password</label>
+                <input type="password" id="confirmPassword" th:field="*{confirmPassword}" maxlength="72" required>
+                <span class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+            </div>
+
+            <button type="submit">Sign up</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a th:href="@{/login}">Log in</a></p>
+    </div>
+</main>
+</body>
+</html>

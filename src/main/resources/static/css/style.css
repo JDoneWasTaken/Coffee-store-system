@@ -172,3 +172,37 @@ body::before {
     z-index: 10;              /* nav bar stays on top */
 }
 
+/* ---------- login / sign-up ---------- */
+.auth-card {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 24px 28px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.auth-card h1 { margin-top: 0; }
+.auth-card input[type="text"], .auth-card input[type="email"], .auth-card input[type="password"] {
+    max-width: none;
+}
+.auth-card button { width: 100%; padding: 10px 14px; }
+.auth-switch { margin: 16px 0 0; text-align: center; }
+
+/* ---------- logged-in user box in the nav bar ---------- */
+.navbar form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 0 auto;
+    color: #f3e9e1;
+}
+.navbar form button { padding: 6px 12px; }
+input[type="password"] {
+    width: 100%;
+    max-width: 460px;
+    padding: 8px 10px;
+    border: 1px solid #c9bcb0;
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+}

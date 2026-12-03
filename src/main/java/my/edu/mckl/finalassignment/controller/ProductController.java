@@ -21,7 +21,7 @@ import java.util.List;
 
 /**
  * Handles the product pages: list, detail, create, edit and delete.
- * Same layout as CustomerController, plus a category dropdown on the form.
+ * Same layout as UserController, plus a category dropdown on the form.
  */
 @Controller
 @RequestMapping("/products")

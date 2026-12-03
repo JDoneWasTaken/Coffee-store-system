@@ -6,6 +6,7 @@ import my.edu.mckl.finalassignment.exception.ResourceNotFoundException;
 import my.edu.mckl.finalassignment.model.BagSize;
 import my.edu.mckl.finalassignment.repository.BagSizeRepository;
 import my.edu.mckl.finalassignment.repository.OrderItemRepository;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,7 +27,7 @@ public class BagSizeServiceImpl implements BagSizeService {
     @Override
     @Transactional(readOnly = true)
     public List<BagSize> findAll() {
-        return bagSizeRepository.findAllByOrderByWeightGramsAsc();
+        return bagSizeRepository.findAll(Sort.by("bagSizeId"));
     }
 
     @Override

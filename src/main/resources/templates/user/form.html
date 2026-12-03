@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <title th:text="${customer.customerId == null} ? 'Add Customer' : 'Edit Customer'">Customer</title>
+    <title th:text="${user.userId == null} ? 'Add User' : 'Edit User'">User</title>
 </head>
 <body>
-<nav th:replace="~{fragments/nav :: nav('customers')}"></nav>
+<nav th:replace="~{fragments/nav :: nav('users')}"></nav>
 
 <main>
-    <h1 th:text="${customer.customerId == null} ? 'Add Customer' : 'Edit Customer'">Customer</h1>
+    <h1 th:text="${user.userId == null} ? 'Add User' : 'Edit User'">User</h1>
 
-    <form th:object="${customer}" method="post"
-          th:action="${customer.customerId == null} ? @{/customers} : @{/customers/{id}(id=${customer.customerId})}">
+    <form th:object="${user}" method="post"
+          th:action="${user.userId == null} ? @{/users} : @{/users/{id}(id=${user.userId})}">
 
         <div>
             <label for="name">Name</label>
@@ -39,7 +39,7 @@
         </div>
 
         <button type="submit">Save</button>
-        <a th:href="@{/customers}">Cancel</a>
+        <a th:href="@{/users}">Cancel</a>
     </form>
 </main>
 </body>

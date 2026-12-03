@@ -5,7 +5,7 @@ import my.edu.mckl.finalassignment.model.GrindOption;
 import java.util.List;
 
 /**
- * Business operations for managing the grind styles a customer can choose from.
+ * Business operations for managing the grind styles a user can choose from.
  */
 public interface GrindOptionService {
 

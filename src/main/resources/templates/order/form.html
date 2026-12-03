@@ -15,15 +15,19 @@
 
     <form th:action="@{/orders}" th:object="${orderForm}" method="post">
 
-        <div>
-            <label for="customerId">Customer</label>
-            <select id="customerId" th:field="*{customerId}" required>
-                <option value="">-- Select customer --</option>
-                <option th:each="c : ${customers}" th:value="${c.customerId}"
+        <div th:if="${@currentUser.admin}">
+            <label for="userId">User</label>
+            <select id="userId" th:field="*{userId}" required>
+                <option value="">-- Select user --</option>
+                <option th:each="c : ${users}" th:value="${c.userId}"
                         th:text="${c.name + ' (' + c.email + ')'}"></option>
             </select>
-            <span class="field-error" th:if="${#fields.hasErrors('customerId')}" th:errors="*{customerId}"></span>
+            <span class="field-error" th:if="${#fields.hasErrors('userId')}" th:errors="*{userId}"></span>
         </div>
+
+        <!-- A user always orders for themselves, so no dropdown: just their name and a hidden id. -->
+        <p th:unless="${@currentUser.admin}">Ordering as <strong th:text="${@currentUser.displayName}">Name</strong></p>
+        <input type="hidden" th:unless="${@currentUser.admin}" th:field="*{userId}">
 
         <h2>Items</h2>
         <p class="field-error" th:if="${#fields.hasErrors('items')}" th:errors="*{items}"></p>

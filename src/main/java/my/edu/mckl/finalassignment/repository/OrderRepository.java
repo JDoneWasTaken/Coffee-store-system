@@ -10,11 +10,11 @@ import java.util.List;
 @Repository
 public interface OrderRepository extends JpaRepository<Order, Long> {
 
-    List<Order> findAllByOrderByOrderDateDesc();
+    List<Order> findAllByOrderByOrdersIdAsc();
 
-    List<Order> findByCustomerCustomerIdOrderByOrderDateDesc(Long customerId);
+    List<Order> findByUserUserIdOrderByOrdersIdAsc(Long userId);
 
-    List<Order> findByStatusOrderByOrderDateDesc(OrderStatus status);
+    List<Order> findByStatusOrderByOrdersIdAsc(OrderStatus status);
 
-    boolean existsByCustomerCustomerId(Long customerId);
+    boolean existsByUserUserId(Long userId);
 }

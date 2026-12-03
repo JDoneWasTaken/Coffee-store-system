@@ -9,7 +9,7 @@
 <nav th:replace="~{fragments/nav :: nav('orders')}"></nav>
 
 <main>
-    <h1>Orders</h1>
+    <h1 th:text="${@currentUser.admin} ? 'Orders' : 'My Orders'">Orders</h1>
 
     <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
     <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
@@ -29,7 +29,7 @@
         <thead>
         <tr>
             <th>Order #</th>
-            <th>Customer</th>
+            <th>User</th>
             <th>Date</th>
             <th>Items</th>
             <th>Total (RM)</th>
@@ -43,7 +43,7 @@
         </tr>
         <tr th:each="o : ${orders}">
             <td th:text="${o.ordersId}">1</td>
-            <td th:text="${o.customer.name}">Customer</td>
+            <td th:text="${o.user.name}">User</td>
             <td th:text="${#temporals.format(o.orderDate, 'dd MMM yyyy HH:mm')}">28 Nov 2026 10:00</td>
             <td th:text="${#lists.size(o.orderItems)}">2</td>
             <td th:text="${#numbers.formatDecimal(o.totalAmount, 1, 'COMMA', 2, 'POINT')}">0.00</td>

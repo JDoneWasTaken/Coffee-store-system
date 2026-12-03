@@ -1,7 +1,7 @@
 package my.edu.mckl.finalassignment.exception;
 
 /**
- * Thrown when a record (customer, order, product, etc.) cannot be found by its ID.
+ * Thrown when a record (user, order, product, etc.) cannot be found by its ID.
  */
 public class ResourceNotFoundException extends StoreException {
 

@@ -6,16 +6,36 @@
   Shared navigation bar. Every page includes it with:
       <nav th:replace="~{fragments/nav :: nav('products')}"></nav>
   The text in brackets says which link to highlight as the current page.
+  The menu changes with who is logged in (${@currentUser} is the CurrentUser class):
+      visitor  -> Login, Sign Up
+      customer -> Home, Products, My Orders, Logout
+      admin    -> everything, plus Logout
 -->
 <nav th:fragment="nav(active)" class="navbar">
-    <a class="brand" th:href="@{/homepage}">Coffee Bean Store</a>
-    <a th:href="@{/homepage}" th:classappend="${active == 'home'} ? 'active'">Home</a>
-    <a th:href="@{/products}" th:classappend="${active == 'products'} ? 'active'">Products</a>
-    <a th:href="@{/categories}" th:classappend="${active == 'categories'} ? 'active'">Categories</a>
-    <a th:href="@{/bag-sizes}" th:classappend="${active == 'bagsizes'} ? 'active'">Bag Sizes</a>
-    <a th:href="@{/grind-options}" th:classappend="${active == 'grinds'} ? 'active'">Grind Options</a>
-    <a th:href="@{/customers}" th:classappend="${active == 'customers'} ? 'active'">Customers</a>
-    <a th:href="@{/orders}" th:classappend="${active == 'orders'} ? 'active'">Orders</a>
+    <a class="brand" th:href="@{/}">Coffee Bean Store</a>
+
+    <th:block th:if="${@currentUser.loggedIn}">
+        <a th:href="@{/homepage}" th:classappend="${active == 'home'} ? 'active'">Home</a>
+        <a th:href="@{/products}" th:classappend="${active == 'products'} ? 'active'">Products</a>
+        <th:block th:if="${@currentUser.admin}">
+            <a th:href="@{/categories}" th:classappend="${active == 'categories'} ? 'active'">Categories</a>
+            <a th:href="@{/bag-sizes}" th:classappend="${active == 'bagsizes'} ? 'active'">Bag Sizes</a>
+            <a th:href="@{/grind-options}" th:classappend="${active == 'grinds'} ? 'active'">Grind Options</a>
+            <a th:href="@{/users}" th:classappend="${active == 'users'} ? 'active'">Users</a>
+        </th:block>
+        <a th:href="@{/orders}" th:classappend="${active == 'orders'} ? 'active'"
+           th:text="${@currentUser.admin} ? 'Orders' : 'My Orders'">Orders</a>
+
+        <form th:action="@{/logout}" method="post">
+            <span th:text="${@currentUser.displayName}">Name</span>
+            <button type="submit">Logout</button>
+        </form>
+    </th:block>
+
+    <th:block th:unless="${@currentUser.loggedIn}">
+        <a th:href="@{/login}" th:classappend="${active == 'login'} ? 'active'">Login</a>
+        <a th:href="@{/signup}" th:classappend="${active == 'signup'} ? 'active'">Sign Up</a>
+    </th:block>
 </nav>
 
 </body>

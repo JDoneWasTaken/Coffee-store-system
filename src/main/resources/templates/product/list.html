@@ -25,7 +25,7 @@
         <a th:href="@{/products}">Clear</a>
     </form>
 
-    <p><a class="button" th:href="@{/products/new}">+ Add Product</a></p>
+    <p th:if="${@currentUser.admin}"><a class="button" th:href="@{/products/new}">+ Add Product</a></p>
 
     <table>
         <thead>
@@ -50,8 +50,8 @@
             <td th:text="${p.stock}">0</td>
             <td>
                 <a th:href="@{/products/{id}(id=${p.productId})}">View</a>
-                <a th:href="@{/products/{id}/edit(id=${p.productId})}">Edit</a>
-                <form th:action="@{/products/{id}/delete(id=${p.productId})}" method="post"
+                <a th:if="${@currentUser.admin}" th:href="@{/products/{id}/edit(id=${p.productId})}">Edit</a>
+                <form th:if="${@currentUser.admin}" th:action="@{/products/{id}/delete(id=${p.productId})}" method="post"
                       onsubmit="return confirm('Delete this product? This cannot be undone.');">
                     <button type="submit">Delete</button>
                 </form>

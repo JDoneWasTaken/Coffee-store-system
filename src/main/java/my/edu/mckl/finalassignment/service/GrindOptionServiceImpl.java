@@ -27,7 +27,7 @@ public class GrindOptionServiceImpl implements GrindOptionService {
     @Override
     @Transactional(readOnly = true)
     public List<GrindOption> findAll() {
-        return grindOptionRepository.findAll(Sort.by("name"));
+        return grindOptionRepository.findAll(Sort.by("grindId"));
     }
 
     @Override

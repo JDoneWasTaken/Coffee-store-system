@@ -12,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
@@ -22,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Represents a customer order containing one or more coffee bean order items.
+ * Represents a user order containing one or more coffee bean order items.
  */
 @Entity
 @Table(name = "orders")
@@ -33,10 +34,10 @@ public class Order {
     @Column(name = "id")
     private Long ordersId;
 
-    @NotNull(message = "Customer is required")
+    @NotNull(message = "User is required")
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "customer_id", nullable = false)
-    private Customer customer;
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     @NotNull(message = "Order date is required")
     @Column(name = "order_date", nullable = false)
@@ -48,13 +49,14 @@ public class Order {
     private OrderStatus status = OrderStatus.PENDING;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("orderItemId ASC")
     private List<OrderItem> orderItems = new ArrayList<>();
 
     public Order() {
     }
 
-    public Order(Customer customer, LocalDateTime orderDate, OrderStatus status) {
-        this.customer = customer;
+    public Order(User user, LocalDateTime orderDate, OrderStatus status) {
+        this.user = user;
         this.orderDate = orderDate;
         this.status = status != null ? status : OrderStatus.PENDING;
     }
@@ -102,12 +104,12 @@ public class Order {
         this.ordersId = ordersId;
     }
 
-    public Customer getCustomer() {
-        return customer;
+    public User getUser() {
+        return user;
     }
 
-    public void setCustomer(Customer customer) {
-        this.customer = customer;
+    public void setUser(User user) {
+        this.user = user;
     }
 
     public LocalDateTime getOrderDate() {

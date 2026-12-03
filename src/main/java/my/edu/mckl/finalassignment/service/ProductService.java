@@ -18,4 +18,4 @@ public interface ProductService {
     Product update(Long id, Product details, Long categoryId);
 
     void delete(Long id);
-}
+}

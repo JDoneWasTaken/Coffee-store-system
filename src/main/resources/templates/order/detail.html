@@ -15,10 +15,10 @@
     <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
 
     <dl>
-        <dt>Customer</dt>
-        <dd th:text="${order.customer.name + ' (' + order.customer.email + ')'}">Customer</dd>
+        <dt>User</dt>
+        <dd th:text="${order.user.name + ' (' + order.user.email + ')'}">User</dd>
         <dt>Shipping address</dt>
-        <dd th:text="${order.customer.address}">Address</dd>
+        <dd th:text="${order.user.address}">Address</dd>
         <dt>Order date</dt>
         <dd th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy HH:mm')}">28 Nov 2026 10:00</dd>
         <dt>Status</dt>
@@ -56,7 +56,7 @@
     </table>
 
     <!-- Delivered and cancelled orders are final, so the status form is hidden for them. -->
-    <form th:if="${order.status.name() != 'DELIVERED' and order.status.name() != 'CANCELLED'}"
+    <form th:if="${@currentUser.admin and order.status.name() != 'DELIVERED' and order.status.name() != 'CANCELLED'}"
           th:action="@{/orders/{id}/status(id=${order.ordersId})}" method="post">
         <label for="status">Update status</label>
         <select id="status" name="status">
@@ -66,7 +66,7 @@
         <button type="submit">Update</button>
     </form>
 
-    <form th:action="@{/orders/{id}/delete(id=${order.ordersId})}" method="post"
+    <form th:if="${@currentUser.admin}" th:action="@{/orders/{id}/delete(id=${order.ordersId})}" method="post"
           onsubmit="return confirm('Delete this order? Stock will be returned if it has not shipped yet.');">
         <button type="submit">Delete Order</button>
     </form>

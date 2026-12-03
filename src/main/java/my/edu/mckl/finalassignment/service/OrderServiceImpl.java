@@ -6,14 +6,14 @@ import my.edu.mckl.finalassignment.exception.InvalidOperationException;
 import my.edu.mckl.finalassignment.exception.OutOfStockException;
 import my.edu.mckl.finalassignment.exception.ResourceNotFoundException;
 import my.edu.mckl.finalassignment.model.BagSize;
-import my.edu.mckl.finalassignment.model.Customer;
+import my.edu.mckl.finalassignment.model.User;
 import my.edu.mckl.finalassignment.model.GrindOption;
 import my.edu.mckl.finalassignment.model.Order;
 import my.edu.mckl.finalassignment.model.OrderItem;
 import my.edu.mckl.finalassignment.model.OrderStatus;
 import my.edu.mckl.finalassignment.model.Product;
 import my.edu.mckl.finalassignment.repository.BagSizeRepository;
-import my.edu.mckl.finalassignment.repository.CustomerRepository;
+import my.edu.mckl.finalassignment.repository.UserRepository;
 import my.edu.mckl.finalassignment.repository.GrindOptionRepository;
 import my.edu.mckl.finalassignment.repository.OrderRepository;
 import my.edu.mckl.finalassignment.repository.ProductRepository;
@@ -40,18 +40,18 @@ public class OrderServiceImpl implements OrderService {
             EnumSet.of(OrderStatus.DELIVERED, OrderStatus.CANCELLED);
 
     private final OrderRepository orderRepository;
-    private final CustomerRepository customerRepository;
+    private final UserRepository userRepository;
     private final ProductRepository productRepository;
     private final BagSizeRepository bagSizeRepository;
     private final GrindOptionRepository grindOptionRepository;
 
     public OrderServiceImpl(OrderRepository orderRepository,
-                            CustomerRepository customerRepository,
+                            UserRepository userRepository,
                             ProductRepository productRepository,
                             BagSizeRepository bagSizeRepository,
                             GrindOptionRepository grindOptionRepository) {
         this.orderRepository = orderRepository;
-        this.customerRepository = customerRepository;
+        this.userRepository = userRepository;
         this.productRepository = productRepository;
         this.bagSizeRepository = bagSizeRepository;
         this.grindOptionRepository = grindOptionRepository;
@@ -60,7 +60,7 @@ public class OrderServiceImpl implements OrderService {
     @Override
     @Transactional(readOnly = true)
     public List<Order> findAll() {
-        return orderRepository.findAllByOrderByOrderDateDesc();
+        return orderRepository.findAllByOrderByOrdersIdAsc();
     }
 
     @Override
@@ -69,7 +69,17 @@ public class OrderServiceImpl implements OrderService {
         if (status == null) {
             return findAll();
         }
-        return orderRepository.findByStatusOrderByOrderDateDesc(status);
+        return orderRepository.findByStatusOrderByOrdersIdAsc(status);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Order> findByUserAndStatus(Long userId, OrderStatus status) {
+        List<Order> mine = orderRepository.findByUserUserIdOrderByOrdersIdAsc(userId);
+        if (status == null) {
+            return mine;
+        }
+        return mine.stream().filter(order -> order.getStatus() == status).toList();
     }
 
     @Override
@@ -81,10 +91,10 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public Order createOrder(OrderForm form) {
-        Customer customer = customerRepository.findById(form.getCustomerId())
-                .orElseThrow(() -> new ResourceNotFoundException("Customer", form.getCustomerId()));
+        User user = userRepository.findById(form.getUserId())
+                .orElseThrow(() -> new ResourceNotFoundException("User", form.getUserId()));
 
-        Order order = new Order(customer, LocalDateTime.now(), OrderStatus.PENDING);
+        Order order = new Order(user, LocalDateTime.now(), OrderStatus.PENDING);
 
         // Total bags requested per product, so two lines of the same bean are checked together.
         Map<Product, Integer> requestedPerProduct = new LinkedHashMap<>();

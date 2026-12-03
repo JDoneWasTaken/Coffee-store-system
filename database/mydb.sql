@@ -11,15 +11,18 @@ DROP TABLE IF EXISTS product;
 DROP TABLE IF EXISTS grind_option;
 DROP TABLE IF EXISTS bag_size;
 DROP TABLE IF EXISTS category;
-DROP TABLE IF EXISTS customer;
+DROP TABLE IF EXISTS users;
 
--- 1. Customer
-CREATE TABLE customer (
+
+-- 1. Users (customers and the one admin; the role column tells them apart)
+CREATE TABLE users (
     id          BIGINT AUTO_INCREMENT PRIMARY KEY,
     name        VARCHAR(100) NOT NULL,
     email       VARCHAR(150) NOT NULL UNIQUE,
     phone       VARCHAR(20)  NOT NULL,
-    address     VARCHAR(255) NOT NULL
+    address     VARCHAR(255) NOT NULL,
+    password    VARCHAR(72)  NOT NULL,
+    role        VARCHAR(20)  NOT NULL DEFAULT 'CUSTOMER'
 );
 
 -- 2. Category
@@ -59,11 +62,11 @@ CREATE TABLE grind_option (
 -- 6. Orders
 CREATE TABLE orders (
     id          BIGINT AUTO_INCREMENT PRIMARY KEY,
-    customer_id BIGINT      NOT NULL,
+    user_id     BIGINT      NOT NULL,
     order_date  DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     status      VARCHAR(30) NOT NULL DEFAULT 'PENDING',
-    CONSTRAINT fk_orders_customer
-        FOREIGN KEY (customer_id) REFERENCES customer (id)
+    CONSTRAINT fk_orders_user
+        FOREIGN KEY (user_id) REFERENCES users (id)
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 );
@@ -96,7 +99,7 @@ CREATE TABLE order_item (
 );
 
 -- ============================================================================
--- Seed Data
+-- Pre-determined Data
 -- ============================================================================
 
 INSERT INTO category (name, description) VALUES
@@ -125,12 +128,14 @@ INSERT INTO product (category_id, name, base_price, description, stock) VALUES
     (3, 'Kenya Nyeri AA', 55.00, 'Vibrant blackcurrant, grapefruit, and syrupy body for V60 and Chemex.', 25),
     (4, 'Colombia Sugarcane Decaf', 46.00, 'Naturally decaffeinated with notes of milk chocolate and sweet plum.', 35);
 
-INSERT INTO customer (name, email, phone, address) VALUES
-    ('Aiman Hakim', 'aiman.hakim@example.com', '012-3456789', '18 Jalan Bangsar, 59100 Kuala Lumpur'),
-    ('Mei Ling Tan', 'meiling.tan@example.com', '016-8821940', '42 Jalan SS2/66, 47300 Petaling Jaya, Selangor'),
-    ('Priya Nair', 'priya.nair@example.com', '019-7745123', '9 Persiaran Gurney, 10250 George Town, Penang');
+-- Sample customers all use the password Password1. The admin is the last row (id 4).
+INSERT INTO users (name, email, phone, address, password, role) VALUES
+    ('Joseph', 'joseph@gmail.com', '012-3456789', '18 Jalan Bangsar, 59100 Kuala Lumpur', 'Password1', 'CUSTOMER'),
+    ('Bennett', 'bennett@gmail.com', '016-8821940', '42 Jalan SS2/66, 47300 Petaling Jaya, Selangor', 'Password1', 'CUSTOMER'),
+    ('Alan', 'alan@gmail.com', '019-7745123', '9 Persiaran Gurney, 10250 George Town, Penang', 'Password1', 'CUSTOMER'),
+    ('Admin', 'admin@coffee.com', '0000', 'Store office', 'Admin@123', 'ADMIN');
 
-INSERT INTO orders (customer_id, order_date, status) VALUES
+INSERT INTO orders (user_id, order_date, status) VALUES
     (1, '2026-11-25 10:15:00', 'DELIVERED'),
     (2, '2026-11-27 14:40:00', 'PROCESSING'),
     (3, '2026-11-28 09:20:00', 'PENDING');

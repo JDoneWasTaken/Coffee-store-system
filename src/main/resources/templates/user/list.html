@@ -3,24 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <title>Customers</title>
+    <title>Users</title>
 </head>
 <body>
-<nav th:replace="~{fragments/nav :: nav('customers')}"></nav>
+<nav th:replace="~{fragments/nav :: nav('users')}"></nav>
 
 <main>
-    <h1>Customers</h1>
+    <h1>Users</h1>
 
     <p class="alert-success" th:if="${successMessage}" th:text="${successMessage}"></p>
     <p class="alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
 
-    <form th:action="@{/customers}" method="get">
+    <form th:action="@{/users}" method="get">
         <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by name">
         <button type="submit">Search</button>
-        <a th:href="@{/customers}">Clear</a>
+        <a th:href="@{/users}">Clear</a>
     </form>
-
-    <p><a th:href="@{/customers/new}">+ Add Customer</a></p>
 
     <table>
         <thead>
@@ -34,19 +32,19 @@
         </tr>
         </thead>
         <tbody>
-        <tr th:if="${#lists.isEmpty(customers)}">
-            <td colspan="6">No customers found.</td>
+        <tr th:if="${#lists.isEmpty(users)}">
+            <td colspan="6">No users found.</td>
         </tr>
-        <tr th:each="c : ${customers}">
-            <td th:text="${c.customerId}">1</td>
+        <tr th:each="c : ${users}">
+            <td th:text="${c.userId}">1</td>
             <td th:text="${c.name}">Name</td>
             <td th:text="${c.email}">email@example.com</td>
             <td th:text="${c.phone}">012-3456789</td>
             <td th:text="${c.address}">Address</td>
             <td>
-                <a th:href="@{/customers/{id}/edit(id=${c.customerId})}">Edit</a>
-                <form th:action="@{/customers/{id}/delete(id=${c.customerId})}" method="post" style="display:inline"
-                      onsubmit="return confirm('Delete this customer? This cannot be undone.');">
+                <a th:href="@{/users/{id}/edit(id=${c.userId})}">Edit</a>
+                <form th:action="@{/users/{id}/delete(id=${c.userId})}" method="post" style="display:inline"
+                      onsubmit="return confirm('Delete this user? This cannot be undone.');">
                     <button type="submit">Delete</button>
                 </form>
             </td>

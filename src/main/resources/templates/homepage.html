@@ -9,33 +9,36 @@
 <nav th:replace="~{fragments/nav :: nav('home')}"></nav>
 
 <main>
-    <h1>Coffee Bean Store Management</h1>
-    <p class="lead">Manage the catalogue, customers and orders from one place.</p>
+    <h1 th:if="${@currentUser.admin}">Coffee Bean Store Management</h1>
+    <p class="lead" th:if="${@currentUser.admin}">Manage the catalogue, users and orders from one place.</p>
+
+    <h1 th:unless="${@currentUser.admin}" th:text="'Welcome, ' + ${@currentUser.displayName}">Welcome</h1>
+    <p class="lead" th:unless="${@currentUser.admin}">Browse our coffee beans and place an order.</p>
 
     <div class="cards">
         <a class="card" th:href="@{/products}">
             <h2>Products</h2>
             <p>Coffee beans, prices and stock levels.</p>
         </a>
-        <a class="card" th:href="@{/categories}">
+        <a class="card" th:href="@{/categories}" th:if="${@currentUser.admin}">
             <h2>Categories</h2>
             <p>Group products, e.g. Single Origin or Decaf.</p>
         </a>
-        <a class="card" th:href="@{/bag-sizes}">
+        <a class="card" th:href="@{/bag-sizes}" th:if="${@currentUser.admin}">
             <h2>Bag Sizes</h2>
             <p>Available bag weights and their price multipliers.</p>
         </a>
-        <a class="card" th:href="@{/grind-options}">
+        <a class="card" th:href="@{/grind-options}" th:if="${@currentUser.admin}">
             <h2>Grind Options</h2>
             <p>Whole bean, espresso, filter and more.</p>
         </a>
-        <a class="card" th:href="@{/customers}">
-            <h2>Customers</h2>
-            <p>Customer contact details.</p>
+        <a class="card" th:href="@{/users}" th:if="${@currentUser.admin}">
+            <h2>Users</h2>
+            <p>User contact details.</p>
         </a>
         <a class="card" th:href="@{/orders}">
-            <h2>Orders</h2>
-            <p>Place orders and track their status.</p>
+            <h2 th:text="${@currentUser.admin} ? 'Orders' : 'My Orders'">Orders</h2>
+            <p th:text="${@currentUser.admin} ? 'Place orders and track their status.' : 'Place a new order and follow your past orders.'">Orders</p>
         </a>
     </div>
 </main>

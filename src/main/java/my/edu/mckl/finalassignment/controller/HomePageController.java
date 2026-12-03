@@ -9,4 +9,4 @@ public class HomePageController {
     public String home() {
         return "homepage";
     }
-}
+}
